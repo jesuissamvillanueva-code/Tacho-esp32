@@ -28,13 +28,13 @@ El sistema integra adquisición de distancia en tiempo real y accionamiento mec�
 
 | Componentes Electrónicos | Montaje Electrónico |
 | :---: | :---: |
-| ![Componentes electrónicos del proyecto](assets/Componentes%20electrónicos%20.png) | ![Montaje electrónico del circuito](assets/Montaje%20electrónico%20.png) |
+| ![Componentes electrónicos](<assets/Componentes electrónicos .png>) | ![Montaje electrónico](<assets/Montaje electrónico .png>) |
 
 ---
 
 ## 📐 Código Fuente y Firmware
 
-El código completo de control, lectura ultrasónica y temporización se encuentra documentado en el directorio principal de código fuente:
+El código completo de control, lectura ultrasónica y temporización se encuentra disponible en el repositorio:
 
 - 💻 **[Firmware Principal (`src/codigo`)](src/codigo)** — Lógica de medición de distancia con el HC-SR04, filtro de lecturas válidas y control angular PWM del servomotor SG90.
 
