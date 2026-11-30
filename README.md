@@ -28,7 +28,7 @@ El sistema integra adquisición de distancia en tiempo real y accionamiento mec�
 
 | Componentes Electrónicos | Montaje Electrónico |
 | :---: | :---: |
-| ![Componentes electrónicos del proyecto](assets/componentes-electronicos.png) | ![Montaje electrónico del circuito](assets/montaje-electronico.png) |
+| ![Componentes electrónicos del proyecto](assets/Componentes%20electrónicos%20.png) | ![Montaje electrónico del circuito](assets/Montaje%20electrónico%20.png) |
 
 ---
 
@@ -36,7 +36,7 @@ El sistema integra adquisición de distancia en tiempo real y accionamiento mec�
 
 El código completo de control, lectura ultrasónica y temporización se encuentra documentado en el directorio principal de código fuente:
 
-- 💻 **[Firmware Principal (`src/tacho_inteligente.ino`)](src/tacho_inteligente.ino)** — Lógica de medición de distancia con el HC-SR04, filtro de lecturas válidas y control angular PWM del servomotor SG90.
+- 💻 **[Firmware Principal (`src/codigo`)](src/codigo)** — Lógica de medición de distancia con el HC-SR04, filtro de lecturas válidas y control angular PWM del servomotor SG90.
 
 ---
 
@@ -100,9 +100,9 @@ El código completo de control, lectura ultrasónica y temporización se encuent
 ```text
 Tacho-esp32/
 ├── assets/
-│   ├── componentes-electronicos.png   # Vista individual de los módulos electrónicos
-│   └── montaje-electronico.png        # Esquema físico armado con ESP32-C3, HC-SR04 y SG90
+│   ├── Componentes electrónicos .png   # Vista individual de los módulos electrónicos
+│   └── Montaje electrónico .png        # Esquema físico armado con ESP32-C3, HC-SR04 y SG90
 ├── src/
-│   └── tacho_inteligente.ino          # Código fuente principal para Arduino IDE
-└── README.md                          # Documentación técnica del proyecto
+│   └── codigo                          # Código fuente principal para Arduino IDE
+└── README.md                           # Documentación técnica del proyecto
 ```
