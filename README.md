@@ -1,92 +1,80 @@
-# ⚡ Tacho Inteligente Automático — Automatización Sin Contacto con ESP32-C3
+# ⚡ 🗑️ Tacho Inteligente Automático — ESP32-C3 Super Mini 🤖✨
 
 <div align="center">
 
-![Plataforma](https://img.shields.io/badge/Microcontrolador-ESP32--C3_Super_Mini-0F172A?style=for-the-badge&logo=espressif)
-![Sensores y Actuadores](https://img.shields.io/badge/Hardware-HC--SR04_%2B_SG90-2563EB?style=for-the-badge)
-![Lenguaje](https://img.shields.io/badge/Firmware-C%2B%2B_%2F_Arduino-059669?style=for-the-badge&logo=arduino)
-![Estado](https://img.shields.io/badge/Estado-Estable-D97706?style=for-the-badge)
+![Badge ESP32](https://img.shields.io/badge/Microcontroller-ESP32--C3_Super_Mini-0F172A?style=for-the-badge&logo=espressif)
+![Badge Hardware](https://img.shields.io/badge/Hardware-HC--SR04_%2B_SG90-2563EB?style=for-the-badge)
+![Badge Firmware](https://img.shields.io/badge/Firmware-C%2B%2B_%2F_Arduino-059669?style=for-the-badge&logo=arduino)
+![Badge Status](https://img.shields.io/badge/Status-Active_%2F_Finished-D97706?style=for-the-badge)
 
 </div>
 
-> **Resumen ejecutivo:** Sistema embebido de apertura automática sin contacto para contenedores de residuos, impulsado por un microcontrolador **ESP32-C3 Super Mini**, un sensor ultrasónico **HC-SR04** y un micro servomotor **SG90**, diseñado para mejorar la higiene y evitar el contacto físico mediante detección por proximidad.
+Repositorio oficial del proyecto **Tacho Inteligente Automático**, un sistema embebido de apertura sin contacto controlado mediante un microcontrolador **ESP32-C3 Super Mini**, un sensor ultrasónico **HC-SR04** y un micro servomotor **SG90**.
 
 ---
 
-## 🎯 Visión y Arquitectura General
+## 🌟 **Descripción y Principio de Funcionamiento**
 
-El sistema integra adquisición de distancia en tiempo real y accionamiento mecánico de bajo consumo en un formato ultracompacto alimentado a **5V por USB Tipo-C**:
+Este sistema automatiza la apertura y el cierre de un contenedor de residuos para evitar el contacto físico y mejorar la higiene mediante dos etapas sincronizadas:
 
-1. **Detección ultrasónica (`HC-SR04`):** El microcontrolador emite pulsos de disparo de $10\ \mu\text{s}$ a través del pin `TRIG` y mide el tiempo de retorno del eco en el pin `ECHO` mediante ondas ultrasónicas de $40\ \text{kHz}$. A partir de este intervalo calcula la distancia exacta del objeto ($\text{distancia} = \frac{\text{tiempo} \times 0.034}{2}$).
-2. **Control y actuación (`SG90`):** Cuando la lectura detecta una mano u objeto a **20 cm o menos**, el **ESP32-C3** genera una señal **PWM** a $50\ \text{Hz}$ por el `GPIO 5` que desplaza el eje del servomotor de `0°` (reposo/cerrado) a `90°` (abierto), manteniendo la tapa levantada durante **3 segundos** antes de retornar automáticamente a su posición inicial.
+1. **Sensor ultrasónico HC-SR04 (Detección de proximidad):** Emite pulsos ultrasónicos de $40\ \text{kHz}$ a través del pin `TRIG` ($10\ \mu\text{s}$) y mide el tiempo que tarda la onda en rebotar contra una mano u objeto y regresar al pin `ECHO`. Con ese tiempo calcula la distancia en centímetros ($\text{distancia} = \frac{\text{tiempo} \times 0.034}{2}$); si detecta presencia a **20 cm o menos**, envía la orden de apertura.
+2. **Servomotor SG90 (Accionamiento mecánico):** Recibe una señal **PWM** a $50\ \text{Hz}$ desde el `GPIO 5` del **ESP32-C3** para girar su eje de `0°` (tapa cerrada) a `90°` (tapa abierta), manteniéndola levantada durante **3 segundos** (`3000 ms`) antes de cerrarla automáticamente.
 
 ---
 
-## 🖼️ Galería Visual del Sistema
+## 📸 **Galería y Vistas del Proyecto**
 
-### 🔹 Hardware y Ensamblaje Electrónico
-
+### 🔌 Hardware y Montaje Electrónico
 | Componentes Electrónicos | Montaje Electrónico |
 | :---: | :---: |
-| ![Componentes electrónicos](<assets/Componentes electrónicos .png>) | ![Montaje electrónico](<assets/Montaje electrónico .png>) |
+| ![Componentes electrónicos](assets/Componentes%20electrónicos.jpg) | ![Montaje electrónico](assets/Montaje%20electrónico.jpg) |
 
 ---
 
-## 📐 Código Fuente y Firmware
+## ✨ **Características Principales**
 
-El código completo de control, lectura ultrasónica y temporización se encuentra disponible en el repositorio:
-
-- 💻 **[Firmware Principal (`src/codigo`)](src/codigo)** — Lógica de medición de distancia con el HC-SR04, filtro de lecturas válidas y control angular PWM del servomotor SG90.
-
----
-
-## 🚀 Características Clave
-
-- ⚡ **Respuesta Inmediata:** Ciclos de muestreo cada `100 ms` con apertura instantánea al detectar proximidad dentro del umbral configurado (`<= 20 cm`).
-- 🎛️ **Parámetros Configurables:** Ajuste sencillo desde las constantes superiores del código para modificar ángulos (`ANGULO_CERRADO`, `ANGULO_ABIERTO`), distancia de activación (`DISTANCIA_CM`) y tiempo de espera (`TIEMPO_ABIERTO`).
-- 🛡️ **Estabilidad y Protección de Señal:** Control PWM calibrado (`500` a `2400 µs` a `50 Hz`) mediante `ESP32Servo` y soporte para divisor resistivo en `ECHO` para adaptar niveles lógicos de `5V` a `3.3V`.
-- 🔌 **Arquitectura Compacta:** Cableado directo mediante conectores jumper y alimentación unificada a `5V` desde el puerto USB-C del ESP32-C3 Super Mini.
+- ⚡ **Apertura Automática Sin Contacto:** Detección continua cada `100 ms` con respuesta inmediata al acercar la mano dentro del rango configurado (`<= 20 cm`).
+- 🎛️ **Parámetros Configurables:** Ajuste rápido en las constantes del código para modificar ángulos (`ANGULO_CERRADO`, `ANGULO_ABIERTO`), umbral de distancia (`DISTANCIA_CM`) y tiempo de espera (`TIEMPO_ABIERTO`).
+- 🛡️ **Estabilidad de Señal PWM:** Control preciso del servomotor (`500` a `2400 µs` a `50 Hz`) mediante la librería `ESP32Servo` y soporte para divisor resistivo en `ECHO` (`5V` a `3.3V`).
+- 🔋 **Alimentación Unificada:** Circuito compacto alimentado directamente a `5V` mediante cable USB Tipo-C.
 
 ---
 
-## 🧩 Especificación de Componentes / Módulos
+## 🧰 **Hardware y Componentes Utilizados**
 
-| Categoría | Elemento / Módulo | Función y Rol en el Sistema |
+| Componente | Descripción / Modelo | Función Principal |
 | :--- | :--- | :--- |
-| 🧠 **Núcleo** | `ESP32-C3 Super Mini` | Procesamiento de tiempos de eco, lógica de decisión y generación de señal PWM. |
-| 📡 **Detección** | `Sensor Ultrasónico HC-SR04` | Medición de proximidad sin contacto en un rango efectivo configurado hasta `20 cm`. |
-| ⚙️ **Ejecución** | `Micro Servomotor SG90 (180°)` | Accionamiento mecánico de apertura (`90°`) y cierre (`0°`) de la tapa del tacho. |
-| 🔋 **Alimentación** | `Cable USB Tipo-C (5V)` | Suministro energético común para la placa controladora, el sensor y el servomotor. |
-| 🛡️ **Protección (Opcional)** | `Resistencias 1 kΩ y 2 kΩ` | Divisor de voltaje para reducir el pulso de retorno de `ECHO` de `5V` a `3.3V`. |
+| 🧠 **Microcontrolador** | `ESP32-C3 Super Mini` | Procesamiento de distancia y generación de señal PWM. |
+| 📡 **Sensor de Distancia** | `HC-SR04` | Detección ultrasónica sin contacto hasta `20 cm`. |
+| ⚙️ **Actuador** | `Micro Servomotor SG90 (180°)` | Apertura (`90°`) y cierre (`0°`) mecánico de la tapa. |
+| 🔋 **Alimentación** | `Cable USB Tipo-C (5V)` | Suministro eléctrico común y carga de firmware. |
+| 🛡️ **Protección (Opcional)** | `Resistencias 1 kΩ y 2 kΩ` | Divisor de voltaje para adaptar la salida `ECHO` de `5V` a `3.3V`. |
 
 ---
 
-## 🔌 Mapa de Conexiones / Interfaces
+## 📌 **Esquema de Conexiones (Pinout del ESP32-C3)**
 
-| Componente | Pin del Componente | Pin en ESP32-C3 | Propósito de la Conexión |
+| Componente | Pin del Componente | Pin en ESP32-C3 | Función Principal |
 | :---: | :--- | :---: | :--- |
-| **Servo SG90** | Naranja (Señal) | **`GPIO 5`** | Transmisión de señal PWM para control angular de la tapa. |
-| **Servo SG90** | Rojo (VCC) | **`5V`** | Alimentación positiva del motor. |
-| **Servo SG90** | Marrón (GND) | **`GND`** | Referencia negativa común del sistema. |
-| **HC-SR04** | `TRIG` | **`GPIO 6`** | Envío de pulso de disparo ultrasónico ($10\ \mu\text{s}$). |
-| **HC-SR04** | `ECHO` | **`GPIO 7`** | Lectura del ancho de pulso del eco de retorno. |
-| **HC-SR04** | `VCC` | **`5V`** | Alimentación positiva del módulo ultrasónico. |
-| **HC-SR04** | `GND` | **`GND`** | Referencia negativa común del sistema. |
+| **Servo SG90** | Naranja (Señal) | **`GPIO 5`** | Control angular mediante señal PWM |
+| **Servo SG90** | Rojo (VCC) | **`5V`** | Alimentación positiva del servomotor |
+| **Servo SG90** | Marrón (GND) | **`GND`** | Tierra común del sistema |
+| **HC-SR04** | `TRIG` | **`GPIO 6`** | Disparo de pulso ultrasónico |
+| **HC-SR04** | `ECHO` | **`GPIO 7`** | Recepción de eco de retorno |
+| **HC-SR04** | `VCC` | **`5V`** | Alimentación positiva del sensor |
+| **HC-SR04** | `GND` | **`GND`** | Tierra común del sistema |
 
-> **Nota técnica sobre el pin `ECHO`:** El sensor HC-SR04 entrega pulsos de `5V`, mientras que los pines GPIO del ESP32-C3 operan a `3.3V`. Para operación continua prolongada, se recomienda intercalar una resistencia de **1 kΩ** entre `ECHO` y `GPIO 7`, y una resistencia de **2 kΩ** entre `GPIO 7` y `GND`.
+> **Nota de protección para `ECHO`:** Para uso prolongado, coloca una resistencia de **1 kΩ** entre `ECHO` y `GPIO 7`, y una resistencia de **2 kΩ** entre `GPIO 7` y `GND`.
 
 ---
 
-## ⚙️ Configuración del Entorno (Arduino IDE)
+## ⚙️ **Configuración en Arduino IDE**
 
-1. **Gestor de tarjetas ESP32:**
-   En **Archivo > Preferencias > URLs adicionales de gestor de tarjetas**, añade:
+1. **URL adicional de gestor de tarjetas:** En **Archivo > Preferencias**, añade:
    ```text
    [https://espressif.github.io/arduino-esp32/package_esp32_index.json](https://espressif.github.io/arduino-esp32/package_esp32_index.json)
    ```
-2. **Paquete de placas y librería:**
-   - Instala **esp32 by Espressif Systems** desde el **Gestor de placas** (`Ctrl + Shift + B`).
-   - Instala **ESP32Servo by Kevin Harrington** desde el **Administrador de bibliotecas** (`Ctrl + Shift + I`).
+2. **Paquete y librería:** Instala **esp32 by Espressif Systems** (Gestor de placas) y **ESP32Servo by Kevin Harrington** (Administrador de bibliotecas).
 3. **Ajustes en Herramientas:**
    - **Placa:** `ESP32C3 Dev Module`
    - **USB CDC On Boot:** `Enabled`
@@ -95,14 +83,29 @@ El código completo de control, lectura ultrasónica y temporización se encuent
 
 ---
 
-## 📂 Estructura del Repositorio
+## 💻 **Organización del Código Fuente**
 
+Los archivos del proyecto están organizados de la siguiente manera:
+
+### 📂 Estructura del Repositorio
 ```text
 Tacho-esp32/
 ├── assets/
-│   ├── Componentes electrónicos .png   # Vista individual de los módulos electrónicos
-│   └── Montaje electrónico .png        # Esquema físico armado con ESP32-C3, HC-SR04 y SG90
+│   ├── Componentes electrónicos.jpg   # Componentes individuales del circuito
+│   └── Montaje electrónico.jpg        # Conexión física entre ESP32-C3, HC-SR04 y SG90
 ├── src/
-│   └── codigo                          # Código fuente principal para Arduino IDE
-└── README.md                           # Documentación técnica del proyecto
+│   └── codigo                         # Código fuente principal para Arduino IDE
+└── README.md                          # Documentación del proyecto
 ```
+
+- 💻 **[Ver Código Fuente (`src/codigo`)](src/codigo)** — Firmware completo de lectura ultrasónica y control del servomotor SG90.
+
+---
+
+<br>
+
+<div align="center">
+
+### Tacho Inteligente ESP32-C3 • By Samuel Villanueva
+
+</div>
